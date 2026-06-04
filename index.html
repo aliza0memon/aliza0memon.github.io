@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MoodBrew Café — AI-powered coffee recommendations personalized to your mood. Tell Brew how you feel, and get the perfect cup every time.">
+  <meta property="og:title" content="MoodBrew Café – AI Coffee Barista">
+  <meta property="og:description" content="Your mood. Your coffee. Personalized by AI.">
+  <title>MoodBrew Café – AI Coffee Barista</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="landing">
+
+  <!-- ── BACKGROUND ── -->
+  <div class="coffee-bg" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="steam-container">
+      <div class="steam-wisp"></div>
+      <div class="steam-wisp"></div>
+      <div class="steam-wisp"></div>
+    </div>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo" aria-label="MoodBrew Café home">
+      <div class="logo-icon" aria-hidden="true">☕</div>
+      <span>MoodBrew</span>
+    </a>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="login.html" class="btn-nav-login">Sign In</a>
+      <a href="login.html?mode=signup" class="btn-nav-cta">Start Free</a>
+      <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── PAGE WRAPPER ── -->
+  <div class="page-wrapper">
+
+    <!-- ────────────────────────────────
+         HERO SECTION
+    ──────────────────────────────── -->
+    <section class="hero" aria-label="Hero">
+      <div>
+        <div class="hero-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          AI-Powered Coffee Personalization
+        </div>
+
+        <h1 class="hero-title">
+          Your mood.<br>
+          <span class="title-gradient">Your perfect cup.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Tell Brew how you're feeling. Get a personalized coffee recommendation crafted by AI — in seconds.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="login.html?mode=signup" class="btn-primary" role="button">
+            ☕ Try AI Barista Free
+          </a>
+          <a href="#features" class="btn-secondary" role="button">
+            See How It Works
+          </a>
+        </div>
+
+        <div class="hero-stats" role="list" aria-label="Key statistics">
+          <div class="stat-item" role="listitem">
+            <div class="stat-number" data-target="12400" data-suffix="+">12,400+</div>
+            <div class="stat-label">Cups Brewed</div>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number" data-target="9" data-suffix="">9</div>
+            <div class="stat-label">Coffee Types</div>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number" data-target="98" data-suffix="%">98%</div>
+            <div class="stat-label">Happy Brewers</div>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-number" data-target="2" data-suffix="s">2s</div>
+            <div class="stat-label">Response Time</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-mouse"><div></div></div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         FEATURES SECTION
+    ──────────────────────────────── -->
+    <section class="section features" id="features" aria-label="Features">
+      <div class="features-container">
+        <div class="features-header">
+          <p class="section-label">Why MoodBrew</p>
+          <h2 class="section-title">Coffee that knows you</h2>
+          <p class="section-subtitle">More than a recommendation — it's a ritual. Our AI barista reads your emotional state and curates the ideal brew for this exact moment.</p>
+        </div>
+
+        <div class="features-grid" role="list">
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">🧠</div>
+            <h3 class="feature-title">Mood Intelligence</h3>
+            <p class="feature-desc">Our AI engine analyzes your emotional language — stress, joy, fatigue, creativity — and maps it to the precise coffee profile that complements or counters your mood.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">☕</div>
+            <h3 class="feature-title">10+ Brew Profiles</h3>
+            <p class="feature-desc">From bold espressos to silky flat whites, calming matcha lattes to rich mochas — each coffee is paired with a barista explanation of why it's right for you.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">📊</div>
+            <h3 class="feature-title">Mood History</h3>
+            <p class="feature-desc">Track your emotional patterns over time. See which moods are most common, discover your signature coffee, and gain insight into your daily rhythm.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3 class="feature-title">Instant Response</h3>
+            <p class="feature-desc">No waiting, no forms. Type how you feel, and your personalized recommendation appears in under 2 seconds — like a barista who already knows your order.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3 class="feature-title">Private & Secure</h3>
+            <p class="feature-desc">Your moods are personal. All data is encrypted, stored per-user, and never shared. Your emotional history stays exactly that — yours.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon" aria-hidden="true">✨</div>
+            <h3 class="feature-title">Premium Insights</h3>
+            <p class="feature-desc">Upgrade to unlock mood analytics, weekly coffee reports, unlimited history, and early access to new brew types — all crafted around your unique taste.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         HOW IT WORKS
+    ──────────────────────────────── -->
+    <section class="section how-it-works" id="how-it-works" aria-label="How it works">
+      <div class="hiw-container">
+        <div class="hiw-header">
+          <p class="section-label">The Process</p>
+          <h2 class="section-title">From mood to mug in 3 steps</h2>
+        </div>
+
+        <div class="hiw-steps" role="list">
+          <div class="hiw-step" role="listitem">
+            <div class="step-number" aria-label="Step 1">01</div>
+            <div class="step-emoji" aria-hidden="true">💬</div>
+            <h3 class="step-title">Share Your Mood</h3>
+            <p class="step-desc">Type anything — "I'm overwhelmed with work" or just "happy" — Brew understands you either way.</p>
+          </div>
+          <div class="hiw-step" role="listitem">
+            <div class="step-number" aria-label="Step 2">02</div>
+            <div class="step-emoji" aria-hidden="true">🤖</div>
+            <h3 class="step-title">AI Analyzes</h3>
+            <p class="step-desc">Our mood engine processes your emotional context and matches it against 10+ curated brew profiles.</p>
+          </div>
+          <div class="hiw-step" role="listitem">
+            <div class="step-number" aria-label="Step 3">03</div>
+            <div class="step-emoji" aria-hidden="true">☕</div>
+            <h3 class="step-title">Meet Your Cup</h3>
+            <p class="step-desc">Receive a detailed coffee recommendation with Brew's personal note on why this cup is perfect for now.</p>
+          </div>
+          <div class="hiw-step" role="listitem">
+            <div class="step-number" aria-label="Step 4">04</div>
+            <div class="step-emoji" aria-hidden="true">📈</div>
+            <h3 class="step-title">Track & Grow</h3>
+            <p class="step-desc">Every interaction is saved to your mood history. Discover your patterns, favorite brews, and coffee persona.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         TESTIMONIALS
+    ──────────────────────────────── -->
+    <section class="section testimonials" id="testimonials" aria-label="Customer reviews">
+      <div class="testimonials-container">
+        <div class="testimonials-header">
+          <p class="section-label">What Brewers Say</p>
+          <h2 class="section-title">Loved by coffee lovers</h2>
+        </div>
+
+        <div style="overflow:hidden;">
+          <div class="testimonials-track" role="list" aria-label="Customer testimonials">
+            <!-- First set -->
+            <article class="testimonial-card" role="listitem">
+              <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+              <blockquote class="testi-quote">"I told Brew I was stressed about a deadline and it suggested an espresso with the most poetic explanation. I've been hooked ever since."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar" aria-hidden="true">S</div>
+                <div>
+                  <div class="testi-name">Sarah M.</div>
+                  <div class="testi-role">Product Designer</div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-card" role="listitem">
+              <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+              <blockquote class="testi-quote">"This is what AI should be — genuinely helpful and unexpectedly delightful. The cold brew recommendation on my 'utterly exhausted' day was perfect."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar" aria-hidden="true">J</div>
+                <div>
+                  <div class="testi-name">James T.</div>
+                  <div class="testi-role">Software Engineer</div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-card" role="listitem">
+              <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+              <blockquote class="testi-quote">"I love checking my mood history at the end of the week. It's like a coffee diary and I'm obsessed with it."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar" aria-hidden="true">A</div>
+                <div>
+                  <div class="testi-name">Amara O.</div>
+                  <div class="testi-role">Marketing Lead</div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-card" role="listitem">
+              <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+              <blockquote class="testi-quote">"The UI is absolutely stunning. Dark, elegant, and the AI barista feels like talking to a real person. 10/10 would recommend to every coffee person I know."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar" aria-hidden="true">R</div>
+                <div>
+                  <div class="testi-name">Riya K.</div>
+                  <div class="testi-role">UX Researcher</div>
+                </div>
+              </div>
+            </article>
+            <article class="testimonial-card" role="listitem">
+              <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+              <blockquote class="testi-quote">"Suggested a Mocha when I said I was feeling romantic. Ordered it for my date. We're still together. Coincidence? I think not."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar" aria-hidden="true">L</div>
+                <div>
+                  <div class="testi-name">Luca B.</div>
+                  <div class="testi-role">Architect</div>
+                </div>
+              </div>
+            </article>
+            <!-- Duplicate for seamless loop -->
+            <article class="testimonial-card" role="listitem" aria-hidden="true">
+              <div class="testi-stars">★★★★★</div>
+              <blockquote class="testi-quote">"I told Brew I was stressed about a deadline and it suggested an espresso with the most poetic explanation. I've been hooked ever since."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar">S</div>
+                <div><div class="testi-name">Sarah M.</div><div class="testi-role">Product Designer</div></div>
+              </div>
+            </article>
+            <article class="testimonial-card" role="listitem" aria-hidden="true">
+              <div class="testi-stars">★★★★★</div>
+              <blockquote class="testi-quote">"This is what AI should be — genuinely helpful and unexpectedly delightful. The cold brew recommendation on my 'utterly exhausted' day was perfect."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar">J</div>
+                <div><div class="testi-name">James T.</div><div class="testi-role">Software Engineer</div></div>
+              </div>
+            </article>
+            <article class="testimonial-card" role="listitem" aria-hidden="true">
+              <div class="testi-stars">★★★★★</div>
+              <blockquote class="testi-quote">"I love checking my mood history at the end of the week. It's like a coffee diary and I'm obsessed with it."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar">A</div>
+                <div><div class="testi-name">Amara O.</div><div class="testi-role">Marketing Lead</div></div>
+              </div>
+            </article>
+            <article class="testimonial-card" role="listitem" aria-hidden="true">
+              <div class="testi-stars">★★★★★</div>
+              <blockquote class="testi-quote">"Suggested a Mocha when I said I was feeling romantic. Ordered it for my date. We're still together. Coincidence? I think not."</blockquote>
+              <div class="testi-author">
+                <div class="testi-avatar">L</div>
+                <div><div class="testi-name">Luca B.</div><div class="testi-role">Architect</div></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         PRICING SECTION
+    ──────────────────────────────── -->
+    <section class="section pricing" id="pricing" aria-label="Pricing plans">
+      <div class="pricing-container">
+        <div class="pricing-header">
+          <p class="section-label">Simple Pricing</p>
+          <h2 class="section-title">Start free, brew more</h2>
+          <p class="section-subtitle" style="margin: 0 auto 0;">No credit card required. Upgrade when you're ready for the full experience.</p>
+        </div>
+
+        <div class="pricing-toggle" role="group" aria-label="Billing period toggle">
+          <span>Monthly</span>
+          <div class="toggle-track" id="billing-toggle" role="switch" aria-checked="false" tabindex="0">
+            <div class="toggle-knob"></div>
+          </div>
+          <span>Annual</span>
+          <span class="badge-save" id="yearly-savings" style="opacity:0.4;">Save 40%</span>
+        </div>
+
+        <div class="pricing-cards" role="list">
+          <!-- FREE PLAN -->
+          <article class="pricing-card" role="listitem" aria-label="Free plan">
+            <div class="plan-name">Free Brew</div>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount" data-monthly="0" data-yearly="0">0</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">Perfect for casual coffee lovers exploring AI-powered recommendations.</p>
+            <ul class="plan-features" aria-label="Free plan features">
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>5 mood checks per day</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>10 brew profiles</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>7-day mood history</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>AI barista chat</li>
+              <li class="plan-feature"><span class="feature-check locked" aria-label="Not included">🔒</span><span style="opacity:0.4;">Mood analytics & insights</span></li>
+              <li class="plan-feature"><span class="feature-check locked" aria-label="Not included">🔒</span><span style="opacity:0.4;">Weekly coffee report</span></li>
+              <li class="plan-feature"><span class="feature-check locked" aria-label="Not included">🔒</span><span style="opacity:0.4;">Unlimited history</span></li>
+            </ul>
+            <a href="login.html?mode=signup" class="btn-plan btn-plan-free">Start Brewing Free</a>
+          </article>
+
+          <!-- PREMIUM PLAN -->
+          <article class="pricing-card featured" role="listitem" aria-label="Premium plan (recommended)">
+            <span class="featured-badge" aria-label="Most popular">Most Popular</span>
+            <div class="plan-name">Premium Roast</div>
+            <div class="plan-price">
+              <span class="price-currency">$</span>
+              <span class="price-amount" data-monthly="9" data-yearly="5">9</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="plan-desc">For the serious coffee aficionado who wants full personalization and analytics.</p>
+            <ul class="plan-features" aria-label="Premium plan features">
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>Unlimited mood checks</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>All brew profiles + seasonal specials</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>Unlimited mood history</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>AI barista chat (priority)</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>Mood analytics & insights</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>Weekly coffee report</li>
+              <li class="plan-feature"><span class="feature-check" aria-label="Included">✓</span>Early access to new features</li>
+            </ul>
+            <a href="login.html?mode=signup" class="btn-plan btn-plan-premium">Start Premium Trial</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         CTA BANNER
+    ──────────────────────────────── -->
+    <section class="section" style="padding:80px 40px; text-align:center;" aria-label="Call to action">
+      <div style="max-width:640px; margin:0 auto;">
+        <div style="font-size:3rem; margin-bottom:24px;" aria-hidden="true">☕</div>
+        <h2 class="section-title" style="margin-bottom:16px;">Ready to meet your perfect cup?</h2>
+        <p style="font-family:var(--font-elegant); font-style:italic; font-size:1.1rem; color:rgba(245,230,204,0.55); margin-bottom:40px; line-height:1.7;">
+          Join thousands of coffee lovers who've discovered the power of mood-based brewing.
+        </p>
+        <a href="login.html?mode=signup" class="btn-primary" style="display:inline-flex;" role="button">
+          ✨ Start Your Free Brew
+        </a>
+      </div>
+    </section>
+
+    <!-- ────────────────────────────────
+         FOOTER
+    ──────────────────────────────── -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="index.html" class="nav-logo" style="margin-bottom:16px; display:inline-flex;" aria-label="MoodBrew Café">
+              <div class="logo-icon" aria-hidden="true">☕</div>
+              <span>MoodBrew Café</span>
+            </a>
+            <p class="footer-tagline">Your mood. Your coffee. Personalized by AI every single time.</p>
+          </div>
+
+          <div class="footer-links-group">
+            <div class="footer-links-title">Product</div>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="login.html?mode=signup">Sign Up Free</a>
+          </div>
+
+          <div class="footer-links-group">
+            <div class="footer-links-title">Company</div>
+            <a href="#">About</a>
+            <a href="#">Blog</a>
+            <a href="#">Careers</a>
+            <a href="#">Press</a>
+          </div>
+
+          <div class="footer-links-group">
+            <div class="footer-links-title">Support</div>
+            <a href="#">Help Center</a>
+            <a href="#">Contact</a>
+            <a href="#">Status</a>
+            <a href="#">API Docs</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2025 MoodBrew Café. Crafted with ☕ and intention.</p>
+          <nav class="footer-legal" aria-label="Legal links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- Firebase SDK (compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- App scripts -->
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

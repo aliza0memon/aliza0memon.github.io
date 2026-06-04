@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MoodBrew Café Dashboard – Chat with your AI barista and get personalized coffee recommendations.">
+  <title>Dashboard – MoodBrew Café</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Extra dashboard-only styles ── */
+    body { overflow: hidden; }
+
+    .premium-lock-panel {
+      padding: 28px 24px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .premium-lock-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(61,31,13,0.5), rgba(45,26,14,0.3));
+      border: 1px solid rgba(212,168,67,0.2);
+      text-align: center;
+    }
+    .lock-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .lock-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--cream); margin-bottom: 6px;
+    }
+    .lock-desc {
+      font-size: 0.78rem; color: rgba(245,230,204,0.45);
+      line-height: 1.5; margin-bottom: 14px;
+    }
+    .locked-feature-list {
+      display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px;
+      text-align: left;
+    }
+    .locked-feature {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; color: rgba(245,230,204,0.5);
+    }
+    .locked-feature .lf-icon { font-size: 0.85rem; flex-shrink: 0; }
+
+    /* Mood analytics mini chart */
+    .mood-analytics {
+      padding: 20px 24px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .analytics-title {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(245,230,204,0.35);
+      margin-bottom: 14px;
+    }
+    .mini-bar-chart {
+      display: flex; align-items: flex-end; gap: 6px;
+      height: 50px;
+    }
+    .mini-bar {
+      flex: 1; border-radius: 3px 3px 0 0;
+      background: linear-gradient(to top, var(--caramel), rgba(212,168,67,0.3));
+      min-height: 4px;
+      transition: height 0.5s var(--transition);
+      cursor: default;
+      position: relative;
+    }
+    .mini-bar:hover::after {
+      content: attr(data-label);
+      position: absolute; bottom: calc(100% + 4px); left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem; color: var(--gold);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .analytics-labels {
+      display: flex; gap: 6px; margin-top: 5px;
+    }
+    .analytics-label {
+      flex: 1; text-align: center;
+      font-size: 0.62rem; color: rgba(245,230,204,0.25);
+    }
+
+    /* Responsive sidebar overlay */
+    @media (max-width: 768px) {
+      .dashboard-content { flex-direction: column; }
+      .chat-panel { border-right: none; border-bottom: 1px solid var(--glass-border); }
+      body { overflow: auto; }
+      .dashboard-main { height: auto; }
+      .dashboard-content { height: auto; }
+      .chat-panel { height: 70vh; }
+    }
+  </style>
+</head>
+<body data-page="dashboard">
+
+  <!-- ── LOADING SCREEN ── -->
+  <div class="loading-screen" id="loading-screen" role="status" aria-label="Loading MoodBrew">
+    <div style="font-size:2.5rem; margin-bottom:8px;" aria-hidden="true">☕</div>
+    <div class="loading-logo">MoodBrew Café</div>
+    <div class="loading-bar-wrap" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+      <div class="loading-bar"></div>
+    </div>
+    <div class="loading-text">Warming up your barista…</div>
+  </div>
+
+  <!-- ── BACKGROUND ── -->
+  <div class="coffee-bg" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- ── SIDEBAR OVERLAY (mobile) ── -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- ────────────────────────────────
+       DASHBOARD LAYOUT
+  ──────────────────────────────── -->
+  <div class="dashboard-layout page-wrapper">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Dashboard navigation">
+
+      <!-- Sidebar header / logo -->
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-logo" aria-label="MoodBrew Café home">
+          <div class="logo-icon" aria-hidden="true">☕</div>
+          <span>MoodBrew</span>
+        </a>
+      </div>
+
+      <!-- User info -->
+      <div class="sidebar-user">
+        <div class="user-avatar" id="user-avatar" aria-hidden="true">C</div>
+        <div class="user-info">
+          <div class="user-name" id="user-display-name">Coffee Lover</div>
+          <div class="user-plan">✦ Free Plan</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav" aria-label="Sidebar menu">
+        <div class="nav-section-title">Main</div>
+
+        <button class="sidebar-nav-item active" aria-label="AI Barista Chat" aria-current="page">
+          <span class="nav-item-icon" aria-hidden="true">☕</span>
+          AI Barista
+        </button>
+
+        <button class="sidebar-nav-item" aria-label="Mood History">
+          <span class="nav-item-icon" aria-hidden="true">📖</span>
+          Mood History
+          <span class="nav-item-badge" id="history-badge" aria-label="mood count">0</span>
+        </button>
+
+        <div class="nav-section-title" style="margin-top:16px;">Premium</div>
+
+        <button class="sidebar-nav-item" aria-label="Analytics (Premium)" style="opacity:0.5; cursor:not-allowed;" disabled aria-disabled="true">
+          <span class="nav-item-icon" aria-hidden="true">📊</span>
+          Analytics
+          <span class="nav-item-badge" style="background:rgba(212,168,67,0.08); color:rgba(212,168,67,0.4);">PRO</span>
+        </button>
+
+        <button class="sidebar-nav-item" aria-label="Weekly Report (Premium)" style="opacity:0.5; cursor:not-allowed;" disabled aria-disabled="true">
+          <span class="nav-item-icon" aria-hidden="true">📅</span>
+          Weekly Report
+          <span class="nav-item-badge" style="background:rgba(212,168,67,0.08); color:rgba(212,168,67,0.4);">PRO</span>
+        </button>
+
+        <button class="sidebar-nav-item" aria-label="Coffee Collection (Premium)" style="opacity:0.5; cursor:not-allowed;" disabled aria-disabled="true">
+          <span class="nav-item-icon" aria-hidden="true">🫘</span>
+          My Collection
+          <span class="nav-item-badge" style="background:rgba(212,168,67,0.08); color:rgba(212,168,67,0.4);">PRO</span>
+        </button>
+
+        <!-- Mini analytics bar (free teaser) -->
+        <div class="mood-analytics" aria-label="This week's mood activity">
+          <div class="analytics-title">This Week</div>
+          <div class="mini-bar-chart" id="mini-bar-chart" aria-hidden="true">
+            <div class="mini-bar" style="height:30%" data-label="Mon"></div>
+            <div class="mini-bar" style="height:60%" data-label="Tue"></div>
+            <div class="mini-bar" style="height:45%" data-label="Wed"></div>
+            <div class="mini-bar" style="height:80%" data-label="Thu"></div>
+            <div class="mini-bar" style="height:20%" data-label="Fri"></div>
+            <div class="mini-bar" style="height:55%" data-label="Sat"></div>
+            <div class="mini-bar" style="height:40%" data-label="Sun"></div>
+          </div>
+          <div class="analytics-labels" aria-hidden="true">
+            <span class="analytics-label">M</span><span class="analytics-label">T</span>
+            <span class="analytics-label">W</span><span class="analytics-label">T</span>
+            <span class="analytics-label">F</span><span class="analytics-label">S</span>
+            <span class="analytics-label">S</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Upgrade card + logout -->
+      <div class="sidebar-footer">
+        <div class="sidebar-upgrade-card">
+          <div class="upgrade-title">✨ Unlock Premium</div>
+          <div class="upgrade-desc">Unlimited moods, full analytics, weekly reports & more.</div>
+          <button class="btn-upgrade-small" aria-label="Upgrade to Premium Roast">Upgrade to Premium</button>
+        </div>
+        <button class="btn-logout" id="logout-btn" aria-label="Sign out of your account">
+          <span aria-hidden="true">→</span> Sign Out
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="dashboard-main" role="main">
+
+      <!-- Top bar -->
+      <header class="dashboard-topbar" role="banner">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar menu" aria-expanded="false">
+          ☰
+        </button>
+        <h1 class="topbar-title">AI Barista</h1>
+        <div class="topbar-actions">
+          <div class="mood-counter-badge" aria-label="Mood checks today">
+            <span aria-hidden="true">☕</span>
+            <span id="mood-counter">0</span>
+            <span>today</span>
+          </div>
+          <div style="
+            padding: 6px 14px;
+            background: rgba(212,168,67,0.06);
+            border: 1px solid rgba(212,168,67,0.12);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(212,168,67,0.5);
+          " aria-label="Current plan">
+            Free Plan
+          </div>
+        </div>
+      </header>
+
+      <!-- ── CHAT + HISTORY PANELS ── -->
+      <div class="dashboard-content">
+
+        <!-- ── CHAT PANEL ── -->
+        <section class="chat-panel" aria-label="AI Barista Chat">
+
+          <!-- Barista header -->
+          <div class="chat-header">
+            <div class="barista-avatar" aria-hidden="true">
+              ☕
+              <div class="barista-status" aria-label="Online"></div>
+            </div>
+            <div class="barista-info">
+              <div class="barista-name">Brew</div>
+              <div class="barista-desc">Your AI Coffee Barista · Always online</div>
+            </div>
+            <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+              <div style="
+                width: 8px; height: 8px; border-radius: 50%;
+                background: #22c55e;
+                box-shadow: 0 0 6px rgba(34,197,94,0.6);
+              " aria-hidden="true"></div>
+              <span style="font-size:0.75rem; color:rgba(245,230,204,0.4);">Online</span>
+            </div>
+          </div>
+
+          <!-- Messages area -->
+          <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Chat messages">
+
+            <!-- Typing indicator (hidden by default) -->
+            <div class="typing-indicator" id="typing-indicator" aria-label="Brew is thinking" aria-hidden="true">
+              <div class="msg-avatar" aria-hidden="true">☕</div>
+              <div class="typing-dots" aria-hidden="true">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Input area -->
+          <div class="chat-input-area" role="region" aria-label="Mood input">
+
+            <!-- Quick mood chips -->
+            <div class="mood-chips" role="group" aria-label="Quick mood suggestions">
+              <button class="mood-chip" data-mood="I'm feeling stressed about work" aria-label="Stressed mood">😤 Stressed</button>
+              <button class="mood-chip" data-mood="I'm exhausted and need energy" aria-label="Tired mood">😴 Tired</button>
+              <button class="mood-chip" data-mood="I'm feeling happy and excited!" aria-label="Happy mood">😊 Happy</button>
+              <button class="mood-chip" data-mood="I'm feeling a bit sad today" aria-label="Sad mood">😔 Sad</button>
+              <button class="mood-chip" data-mood="I'm feeling romantic and dreamy" aria-label="Romantic mood">💕 Romantic</button>
+              <button class="mood-chip" data-mood="I need to focus and be productive" aria-label="Focused mood">🎯 Focused</button>
+              <button class="mood-chip" data-mood="I feel creative and inspired" aria-label="Creative mood">🎨 Creative</button>
+              <button class="mood-chip" data-mood="I'm feeling calm and peaceful" aria-label="Calm mood">🌿 Calm</button>
+            </div>
+
+            <!-- Text input row -->
+            <div class="chat-input-row">
+              <textarea
+                class="chat-textarea"
+                id="mood-input"
+                rows="1"
+                placeholder="Tell Brew how you're feeling right now… (e.g. 'I'm overwhelmed with work')"
+                aria-label="Describe your mood"
+                autocomplete="off"
+                spellcheck="true"
+              ></textarea>
+              <button class="btn-send" id="send-btn" disabled aria-label="Send message" title="Send (Enter)">
+                ↑
+              </button>
+            </div>
+
+            <p style="font-size:0.68rem; color:rgba(245,230,204,0.2); text-align:center; margin-top:10px; letter-spacing:0.03em;">
+              Press Enter to send · Shift+Enter for new line · Powered by MoodBrew AI
+            </p>
+          </div>
+
+        </section>
+
+        <!-- ── HISTORY PANEL ── -->
+        <aside class="history-panel" role="complementary" aria-label="Mood history">
+
+          <!-- History header -->
+          <div class="history-header">
+            <h2 class="history-title">Mood History</h2>
+            <p class="history-sub">Your recent coffee recommendations</p>
+          </div>
+
+          <!-- History list -->
+          <div class="history-list" id="history-list" role="list" aria-label="Recent mood history">
+
+            <!-- Empty state -->
+            <div class="history-empty" id="history-empty" aria-label="No history yet">
+              <div class="history-empty-icon" aria-hidden="true">☕</div>
+              <p class="history-empty-text">
+                Your mood history will appear here after your first conversation with Brew.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Premium lock panel -->
+          <div class="premium-lock-panel">
+            <div class="premium-lock-card">
+              <div class="lock-icon" aria-hidden="true">🔒</div>
+              <div class="lock-title">Premium Analytics</div>
+              <div class="lock-desc">Unlock full insights into your mood patterns and coffee preferences.</div>
+              <div class="locked-feature-list" aria-label="Premium features">
+                <div class="locked-feature">
+                  <span class="lf-icon" aria-hidden="true">📊</span>
+                  <span>Mood trend charts</span>
+                </div>
+                <div class="locked-feature">
+                  <span class="lf-icon" aria-hidden="true">🫘</span>
+                  <span>Your coffee persona</span>
+                </div>
+                <div class="locked-feature">
+                  <span class="lf-icon" aria-hidden="true">📅</span>
+                  <span>Weekly email reports</span>
+                </div>
+                <div class="locked-feature">
+                  <span class="lf-icon" aria-hidden="true">♾️</span>
+                  <span>Unlimited history</span>
+                </div>
+              </div>
+              <button class="btn-upgrade-small" aria-label="Upgrade to Premium Roast plan">
+                Upgrade · $9/mo
+              </button>
+            </div>
+          </div>
+
+        </aside>
+
+      </div><!-- /.dashboard-content -->
+
+    </main><!-- /.dashboard-main -->
+
+  </div><!-- /.dashboard-layout -->
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- App scripts -->
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // ── Extra dashboard UI enhancements ──
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Sync history badge with mood counter
+      const moodCounter   = document.getElementById('mood-counter');
+      const historyBadge  = document.getElementById('history-badge');
+      const counterObserver = new MutationObserver(() => {
+        if (historyBadge && moodCounter) {
+          historyBadge.textContent = moodCounter.textContent;
+        }
+      });
+      if (moodCounter) counterObserver.observe(moodCounter, { childList: true, characterData: true, subtree: true });
+
+      // Sidebar nav items click handling
+      document.querySelectorAll('.sidebar-nav-item:not([disabled])').forEach(item => {
+        item.addEventListener('click', function() {
+          document.querySelectorAll('.sidebar-nav-item').forEach(i => i.classList.remove('active'));
+          this.classList.add('active');
+          // Close sidebar on mobile after selecting
+          if (window.innerWidth <= 768) {
+            document.getElementById('sidebar')?.classList.remove('open');
+            document.getElementById('sidebar-overlay')?.classList.remove('show');
+          }
+        });
+      });
+
+      // Animate the mini bar chart on load
+      setTimeout(() => {
+        const bars = document.querySelectorAll('.mini-bar');
+        bars.forEach((bar, i) => {
+          const heights = ['30%','60%','45%','80%','20%','55%','40%'];
+          setTimeout(() => { bar.style.height = heights[i]; }, i * 80);
+        });
+      }, 2000);
+
+      // Sidebar toggle aria-expanded
+      const toggleBtn = document.getElementById('sidebar-toggle');
+      const sidebar   = document.getElementById('sidebar');
+      if (toggleBtn && sidebar) {
+        const origToggle = toggleBtn.onclick;
+        toggleBtn.addEventListener('click', () => {
+          const isOpen = sidebar.classList.contains('open');
+          toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      // Upgrade button (placeholder)
+      document.querySelectorAll('.btn-upgrade-small').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (window.MoodBrew) {
+            window.MoodBrew.showToast('Premium plans coming soon! Stay tuned ✨', 'info', 4000);
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in or create your MoodBrew Café account and start your AI coffee journey.">
+  <title>Sign In – MoodBrew Café</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+  <!-- ── BACKGROUND ── -->
+  <div class="coffee-bg" aria-hidden="true">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="steam-container">
+      <div class="steam-wisp"></div>
+      <div class="steam-wisp"></div>
+      <div class="steam-wisp"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE WRAPPER ── -->
+  <div class="page-wrapper">
+
+    <!-- Back to home -->
+    <a href="index.html" style="
+      position:fixed; top:24px; left:28px; z-index:100;
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:0.82rem; font-weight:500;
+      color:rgba(245,230,204,0.5);
+      transition:color 0.2s;
+      text-decoration:none;
+    " aria-label="Back to home">
+      ← Back to MoodBrew
+    </a>
+
+    <!-- ────────────────────────────────
+         AUTH CARD
+    ──────────────────────────────── -->
+    <main class="auth-page" role="main">
+      <div class="auth-card" role="dialog" aria-labelledby="auth-title">
+
+        <!-- Logo -->
+        <div class="auth-logo">
+          <div class="logo-mark" aria-hidden="true">☕</div>
+          <h1 id="auth-title" style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--cream);">MoodBrew Café</h1>
+          <p style="font-size:0.875rem; color:rgba(245,230,204,0.5); margin-top:4px;">Your AI Coffee Barista</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs" role="tablist" aria-label="Authentication options">
+          <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="login-form">Sign In</button>
+          <button class="auth-tab" id="tab-signup" role="tab" aria-selected="false" aria-controls="signup-form">Create Account</button>
+        </div>
+
+        <!-- ── LOGIN FORM ── -->
+        <form id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <div id="login-error" class="auth-error" role="alert" aria-live="polite"></div>
+          <div id="login-success" class="auth-success" role="status" aria-live="polite"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <div class="form-input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input
+                class="form-input" type="email" id="login-email"
+                placeholder="your@email.com"
+                autocomplete="email" required
+                aria-required="true"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">
+              Password
+              <a href="#" style="float:right; font-size:0.78rem; color:var(--caramel); font-weight:500;">Forgot?</a>
+            </label>
+            <div class="form-input-wrap">
+              <span class="input-icon" aria-hidden="true">🔑</span>
+              <input
+                class="form-input" type="password" id="login-password"
+                placeholder="Your password"
+                autocomplete="current-password" required
+                aria-required="true"
+              >
+            </div>
+          </div>
+
+          <button type="submit" class="btn-auth" id="login-btn" aria-label="Sign in to your account">
+            Sign In ☕
+          </button>
+
+          <p class="auth-footer-link">
+            New here? <a href="#" id="switch-to-signup">Create a free account →</a>
+          </p>
+        </form>
+
+        <!-- ── SIGNUP FORM ── -->
+        <form id="signup-form" style="display:none;" role="tabpanel" aria-labelledby="tab-signup" novalidate>
+          <div id="signup-error" class="auth-error" role="alert" aria-live="polite"></div>
+          <div id="signup-success" class="auth-success" role="status" aria-live="polite"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Your Name</label>
+            <div class="form-input-wrap">
+              <span class="input-icon" aria-hidden="true">👤</span>
+              <input
+                class="form-input" type="text" id="signup-name"
+                placeholder="Coffee Lover"
+                autocomplete="name" required
+                aria-required="true"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email Address</label>
+            <div class="form-input-wrap">
+              <span class="input-icon" aria-hidden="true">✉</span>
+              <input
+                class="form-input" type="email" id="signup-email"
+                placeholder="your@email.com"
+                autocomplete="email" required
+                aria-required="true"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password</label>
+            <div class="form-input-wrap">
+              <span class="input-icon" aria-hidden="true">🔑</span>
+              <input
+                class="form-input" type="password" id="signup-password"
+                placeholder="Min. 6 characters"
+                autocomplete="new-password" required
+                aria-required="true"
+                minlength="6"
+              >
+            </div>
+          </div>
+
+          <!-- Terms -->
+          <p style="font-size:0.75rem; color:rgba(245,230,204,0.35); line-height:1.5; margin-bottom:12px;">
+            By creating an account you agree to our
+            <a href="#" style="color:var(--caramel);">Terms of Service</a> and
+            <a href="#" style="color:var(--caramel);">Privacy Policy</a>.
+          </p>
+
+          <button type="submit" class="btn-auth" id="signup-btn" aria-label="Create your account">
+            Start Brewing Free ☕
+          </button>
+
+          <p class="auth-footer-link">
+            Already have an account? <a href="#" id="switch-to-login">Sign in →</a>
+          </p>
+        </form>
+
+        <!-- Demo mode notice -->
+        <div id="demo-notice" style="
+          display:none;
+          margin-top:20px; padding:12px 14px;
+          border-radius:8px;
+          background:rgba(212,168,67,0.06);
+          border:1px solid rgba(212,168,67,0.15);
+          font-size:0.78rem;
+          color:rgba(245,230,204,0.45);
+          text-align:center;
+          line-height:1.5;
+        " role="note">
+          🟡 Demo mode — Firebase not configured.<br>
+          <a href="dashboard.html" style="color:var(--caramel); font-weight:600;">Enter dashboard without login →</a>
+        </div>
+
+      </div>
+    </main>
+
+  </div><!-- /.page-wrapper -->
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- App scripts -->
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    // Show demo notice if in mock mode
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.MoodBrewFirebase && window.MoodBrewFirebase.isMockMode()) {
+        const notice = document.getElementById('demo-notice');
+        if (notice) notice.style.display = 'block';
+      }
+
+      // Check URL for ?mode=signup to pre-open signup tab
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'signup') {
+        // Trigger signup tab after DOMContentLoaded
+        setTimeout(() => {
+          document.getElementById('tab-signup')?.click();
+        }, 50);
+      }
+    });
+  </script>
+</body>
+</html>
